@@ -25,9 +25,7 @@ automation-tests/
 ├── .env                    # 🔒 Secrets — NOT committed to Git
 ├── .env.example            # Template for required environment variables
 ├── pytest.ini              # Pytest configuration
-├── requirements.txt        # Python dependencies
-├── LEARN_AUTOMATION.md     # Complete beginner guide to this framework
-└── TESTING_GUIDE.md        # Quick reference for running tests
+└── requirements.txt        # Python dependencies
 ```
 
 ---
@@ -128,13 +126,6 @@ pytest -s -v tests/test_e2e.py
 | pytest-html | Simple HTML report generation |
 | allure-pytest | Rich interactive test dashboards |
 | python-dotenv | Secure credential management from `.env` |
-
----
-
-## 📖 Learning Resources
-
-- **`LEARN_AUTOMATION.md`** — A complete beginner's textbook covering every line of this codebase, Selenium concepts, XPath/CSS selectors, waiting strategies, and more.
-- **`TESTING_GUIDE.md`** — Quick reference card for common commands.
 
 ---
 
