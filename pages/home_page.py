@@ -2,7 +2,6 @@ from pages.base_page import BasePage
 from selenium.webdriver.common.by import By
 
 class HomePage(BasePage):
-    # Locators
     CHAT_INPUT = (By.CSS_SELECTOR, "textarea")
     SEND_BUTTON = (By.XPATH, "//textarea/following-sibling::button[2]")
     STOP_BUTTON = (By.XPATH, "//button[contains(., 'Stop')]")
@@ -12,7 +11,7 @@ class HomePage(BasePage):
         super().__init__(driver)
 
     def load(self, url):
-        self.navigate_to(url)
+        super().load(url)
         
     def get_page_title(self):
         return self.get_title()
@@ -28,19 +27,25 @@ class HomePage(BasePage):
         self.click(locator)
         
     def wait_for_generation_to_complete(self):
-        # We wait for the 'Stop' button to disappear, meaning generation is done
-        # AI generation can take longer, so we use a 60-second timeout
         from selenium.webdriver.support.ui import WebDriverWait
         from selenium.webdriver.support import expected_conditions as EC
         long_wait = WebDriverWait(self.driver, 60)
         long_wait.until(EC.invisibility_of_element_located(self.STOP_BUTTON))
         
     def is_profile_visible(self):
-        # Useful to verify we are actually on the dashboard
         element = self.find(self.PROFILE_BUTTON)
         return element.is_displayed()
         
     def is_component_rendered(self):
-        # Checks if the assistant generated a response bubble
         elements = self.driver.find_elements(By.XPATH, "//div[contains(@class, 'justify-start')]")
         return len(elements) > 0
+
+    def logout(self):
+        import time
+        self.click(self.PROFILE_BUTTON)
+        time.sleep(0.3)
+        
+        self.click((By.XPATH, "//button[contains(., 'Sign Out')]"))
+        time.sleep(0.3)
+        
+        self.click((By.XPATH, "//div[contains(@class, 'flex gap-3')]//button[contains(., 'Sign Out')]"))

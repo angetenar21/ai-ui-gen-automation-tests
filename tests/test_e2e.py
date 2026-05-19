@@ -7,7 +7,6 @@ from pages.home_page import HomePage
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 
-# Load variables from .env
 load_dotenv()
 
 class TestEndToEnd:
@@ -18,11 +17,9 @@ class TestEndToEnd:
         
         auth_page.load(base_url)
         
-        # Pull from .env instead of hardcoding
         real_email = os.getenv("TEST_EMAIL")
         real_password = os.getenv("TEST_PASSWORD")
         
-        print(f"\\n[1/4] Logging in with secure account from .env: {real_email}")
         auth_page.login(real_email, real_password)
         
         WebDriverWait(browser, 10).until(
@@ -36,7 +33,11 @@ class TestEndToEnd:
         
         home_page.wait_for_generation_to_complete()
         
-        # 4. HARD ASSERTIONS: Verify the AI actually rendered a component on screen!
-        print("[5/5] Verifying the component was rendered to the DOM...")
         assert home_page.is_component_rendered(), "The AI finished, but no UI component was rendered on screen!"
-        print("Success! Component visually verified.")
+        
+        home_page.logout()
+        
+        WebDriverWait(browser, 10).until(
+            EC.url_contains("/auth")
+        )
+        assert "/auth" in browser.current_url
