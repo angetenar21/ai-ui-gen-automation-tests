@@ -1,0 +1,40 @@
+# ==========================
+# 🔒 SECRETS — NEVER COMMIT
+# ==========================
+.env
+
+# ==========================
+# Python
+# ==========================
+venv/
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+
+# ==========================
+# Test Artifacts
+# ==========================
+screenshots/
+allure-results/
+report.html
+.pytest_cache/
+
+# ==========================
+# macOS
+# ==========================
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# ==========================
+# Editors
+# ==========================
+.vscode/
+.idea/
+*.swp
+*.swo
